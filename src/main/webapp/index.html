@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f3f7fb;
+            color: #172b4d;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102b46, #174968);
+            color: white;
+            padding: 24px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(16, 43, 70, 0.15);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            background: #16c7b5;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .brand h1 {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #b8d8e8;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .header-tag {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            color: #d4e9f4;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #d9f8f3;
+            color: #087e76;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            font-weight: 800;
+            color: #132f4b;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 10px auto 55px;
+            padding: 0 20px;
+        }
+
+        .registration-card {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(25, 55, 85, 0.09);
+            border: 1px solid #e9eff5;
+        }
+
+        .side-panel {
+            background: linear-gradient(160deg, #163955, #10263f);
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .side-panel h3 {
+            font-size: 25px;
+            line-height: 1.4;
+            margin: 22px 0 15px;
+        }
+
+        .side-panel p {
+            color: #c0d5e4;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .side-icon {
+            font-size: 45px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+            font-size: 13px;
+            color: #e3f2f8;
+        }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(22, 199, 181, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #40e0cf;
+        }
+
+        .form-panel {
+            padding: 40px;
+        }
+
+        .form-heading {
+            margin-bottom: 28px;
+        }
+
+        .form-heading h3 {
+            font-size: 24px;
+            color: #173653;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            font-size: 13px;
+            color: #8290a3;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #354b63;
+            margin-bottom: 9px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce5ed;
+            border-radius: 10px;
+            background: #fbfdff;
+            color: #243c55;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus, select:focus {
+            border-color: #16b9aa;
+            box-shadow: 0 0 0 4px rgba(22, 185, 170, 0.10);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #a8b5c3;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 16px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #13b9a8, #07978d);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 18px rgba(13, 170, 155, 0.22);
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(13, 170, 155, 0.3);
+        }
+
+        .form-note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #8998a9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #8492a4;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .registration-card {
+                grid-template-columns: 1fr;
+            }
+
+            .side-panel {
+                padding: 30px;
+            }
+
+            .side-panel h3 {
+                font-size: 22px;
+            }
+
+            .form-panel {
+                padding: 30px 22px;
+            }
+
+            .header-tag {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .brand h1 {
+                font-size: 17px;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <div>
+            <h1>Student Portal</h1>
+            <p>Student Registration Management System</p>
+        </div>
+    </div>
+
+    <div class="header-tag">● Registration Portal</div>
+</header>
+
+<section class="hero">
+    <div class="hero-label">WELCOME TO YOUR FUTURE</div>
+    <h2>Start Your Academic Journey</h2>
+    <p>Join our student community. Complete the registration form below to get started with your academic journey.</p>
+</section>
+
+<div class="container">
+    <div class="registration-card">
+
+        <div class="side-panel">
+            <div>
+                <div class="side-icon">📚</div>
+                <h3>Your Future Begins With A Single Step.</h3>
+                <p>Register your details and take the first step towards learning, growth and new opportunities.</p>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Simple student registration</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Secure database record storage</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Quick and easy application</span>
+                </div>
+            </div>
+
+            <p style="margin-top:35px;font-size:12px;">
+                Student Registration System<br>
+                Designed for modern education.
+            </p>
+        </div>
+
+        <div class="form-panel">
+            <div class="form-heading">
+                <h3>Student Registration</h3>
+                <p>Please provide your details in the fields below.</p>
+            </div>
+
+            <form action="register" method="post">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="firstName"
+                               placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Surname</label>
+                        <input type="text" name="surname"
+                               placeholder="Enter surname" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Email Address</label>
+                        <input type="email" name="email"
+                               placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone"
+                               placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Course</label>
+                        <select name="course" required>
+                            <option value="">Select your course</option>
+                            <option>Information Technology</option>
+                            <option>Business Management</option>
+                            <option>Accounting</option>
+                            <option>Marketing</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit">Register Student →</button>
+
+                <div class="form-note">
+                    Please ensure your information is correct before submitting.
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Student Registration Management System | Academic Portal
+</footer>
+
+</body>
+</html>
